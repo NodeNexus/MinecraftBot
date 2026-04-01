@@ -1,157 +1,75 @@
-# 🤖 Somu Ultra AI Minecraft Bot
+# MinecraftBot
 
-An **autonomous survival AI Minecraft bot** built using **Mineflayer**, designed to behave like a real survival player.
+A helper for your own Minecraft server. It farms, mines, fishes and fights, and listens to you in the chat or on a web page.
 
-The bot can roam, farm, mine, fight mobs, build simple structures, manage inventory, and interact in chat — making it suitable for experimentation with game automation and AI behavior.
+**[Try it in your browser](https://nodenexus.github.io/MinecraftBot/)**
 
----
+[![MinecraftBot, shown in its browser demo](https://nodenexus.github.io/MinecraftBot/preview.png)](https://nodenexus.github.io/MinecraftBot/)
 
-## 🚀 Features
+## What it does
 
-### 🧠 Survival AI
+- Does one job at a time and picks the most urgent: first staying alive, then your orders, then farming, mining or fishing.
+- Eats, sleeps at night, wears better armour and crafts the tools it needs.
+- Follows and protects a player, comes when called, and remembers its home.
+- Has a dashboard with health, inventory, chat and a switch for every job.
+- Reconnects after a restart of the server, but stops when it was banned or is not on the whitelist.
 
-* Random world roaming (chunk loading behavior)
-* Tree detection and automatic chopping
-* Strip-mining logic for diamond search
-* Mob detection and combat (PvE)
-* Automatic eating when hunger is low
-* Night sleep system (bed usage)
+## Run it
 
-### 🌾 Farming System
+You need Node.js 22 or newer and permission of the server owner. Many public servers do not allow bots.
 
-* Detects wheat crops and harvests
-* Plants seeds on nearby farmland
-* Maintains basic crop cycle
+1. Get the code:
+   ```bash
+   git clone https://github.com/NodeNexus/MinecraftBot.git
+   cd MinecraftBot
+   npm install
+   ```
+2. Create a file `.env` with the address of your server and your own player name:
+   ```
+   MC_HOST=play.example.com
+   MC_USERNAME=HelperBot
+   MC_OWNERS=YourName
+   ```
+3. Start it with `npm start` and open the dashboard at <http://127.0.0.1:3000>.
 
-### 🏠 Building System
+## Commands
 
-* Places blocks to form simple shelter structures
-* Gradual base expansion logic
+| Send | What happens |
+|---|---|
+| `!follow`, `!unfollow` | follow and protect you, or another player if you add a name; stop following |
+| `!come`, `!home`, `!sethome` | come to you, walk home, remember this place as home |
+| `!stop`, `!go` | pause and carry on |
+| `!shelter`, `!craft` | build a small shelter, craft something useful |
+| `!inv`, `!pos`, `!help` | say what it carries, where it is, what it can do |
+| `!mine`, `!farm`, `!fish`, `!fight`, `!roam`, `!tunnel`, `!sleep` | switch this job on or off |
 
-### 🎒 Inventory Brain
+## Settings
 
-* Drops excessive low-value items (dirt / cobblestone)
-* Auto equips tools for correct block breaking
-* Basic resource awareness
+In the file `.env` or as environment variables:
 
-### 💬 Chat Interaction
+| Setting | Default | What it does |
+|---|---|---|
+| `MC_HOST` | required | Address of the server. |
+| `MC_PORT`, `MC_VERSION` | 25565, automatic | Port and game version. |
+| `MC_USERNAME`, `MC_AUTH` | HelperBot, offline | `microsoft` signs in with a real account. |
+| `MC_LOGIN_PASSWORD` |  | For servers that ask for `/login`. |
+| `MC_OWNERS` |  | Players whose commands it follows, separated by commas. |
+| `DASHBOARD_HOST`, `DASHBOARD_PORT` | 127.0.0.1, 3000 | Where the dashboard listens. |
+| `DASHBOARD_PASSWORD` |  | Required when other devices may open the dashboard. |
 
-* Follow / come commands
-* Jump command
-* Random player roasting messages
-* Advancement reaction messages
-* Night-time dialogue
+## Tested
 
-### ⚔ Combat AI
-
-* Detects nearby hostile mobs
-* Engages automatically using PvP plugin
-
-### 🔄 Stability System
-
-* Server ping check before join
-* Random join delay (anti-rate-limit)
-* Smart reconnect with exponential backoff
-* Crash protection handlers
-* Render keep-alive HTTP server
-
----
-
-## 🧰 Tech Stack
-
-* Node.js
-* Mineflayer
-* mineflayer-pathfinder
-* mineflayer-collectblock
-* mineflayer-tool
-* mineflayer-pvp
-* mineflayer-armor-manager
-* Express (for uptime monitoring)
-
----
-
-## 📦 Installation
-
-### 1️⃣ Clone repository
+34 tests. Ten of them let the bot play on a small Minecraft server on the same computer: it joins, walks, mines, plants, fights and follows orders.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/somu-ultra-ai-bot.git
-cd somu-ultra-ai-bot
+npm test
 ```
 
-### 2️⃣ Install dependencies
+## Good to know
 
-```bash
-npm install
-```
+- Eating, sleeping, fishing, tunnelling, crafting, armour and the shelter were not tried on a server since the rewrite.
+- The password for `/login` is as safe as the file `.env`. Git ignores that file.
 
-### 3️⃣ Start bot
+## Licence
 
-```bash
-npm start
-```
-
----
-
-## ⚙️ Configuration
-
-Edit `bot.js`:
-
-```js
-const HOST = "your_server_address"
-const PORT = 25565
-const USERNAME = "BotName"
-const VERSION = "1.21.1"
-```
-
-If server has login plugin:
-
-```js
-bot.chat("/login password")
-```
-
----
-
-## ☁️ Deploy on Render (24×7)
-
-1. Push project to GitHub
-2. Create **Render Web Service**
-3. Settings:
-
-   * Environment → Node
-   * Build → `npm install`
-   * Start → `npm start`
-4. Add UptimeRobot monitor to prevent sleeping
-
----
-
-## ⚠️ Notes about Aternos
-
-* Aternos may detect long idle sessions
-* Survival-style activity reduces detection
-* Full 24×7 uptime is **not guaranteed on free hosting**
-
----
-
-## 🎯 Future Improvements
-
-* Full crafting tech tree AI
-* Chest storage warehouse system
-* Advanced house blueprint builder
-* Danger avoidance (lava / creeper escape)
-* Multi-bot colony coordination
-* Memory navigation / home return
-
----
-
-## 📜 License
-
-MIT License — free to use and modify.
-
----
-
-## ⭐ Author
-
-Created for experimentation with **game automation + AI behaviour** in Minecraft.
-
-If you like this project, consider ⭐ starring the repo.
+[MIT](LICENSE)
