@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MinecraftBot by Vaishnav Balpande</title>
+<meta name="description" content="A helper for your own Minecraft server. It farms, mines, fishes and fights, and listens to you in the chat or on a web page.">
+<link rel="canonical" href="https://nodenexus.github.io/MinecraftBot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MinecraftBot by Vaishnav Balpande">
+<meta property="og:description" content="A helper for your own Minecraft server. It farms, mines, fishes and fights, and listens to you in the chat or on a web page.">
+<meta property="og:url" content="https://nodenexus.github.io/MinecraftBot/">
+<meta property="og:image" content="https://nodenexus.github.io/MinecraftBot/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/MinecraftBot">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>MinecraftBot</h1><p class="lead">A helper for your own Minecraft server. It farms, mines, fishes and fights, and listens to you in the chat or on a web page.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/MinecraftBot">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="wrap demo-app" id="demo" aria-label="Demo"><div class="frame-bar"><p>The real dashboard with a pretend bot behind it. Give it orders, switch jobs off, or write <code>!help</code> in the chat.</p><a class="pill" href="app/index.html">Open full screen</a></div><iframe class="app-frame" src="app/index.html" title="MinecraftBot" loading="lazy"></iframe></section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Does one job at a time and picks the most urgent: first staying alive, then your orders, then farming, mining or fishing.</li><li>Eats, sleeps at night, wears better armour and crafts the tools it needs.</li><li>Follows and protects a player, comes when called, and remembers its home.</li><li>Has a dashboard with health, inventory, chat and a switch for every job.</li><li>Reconnects after a restart of the server, but stops when it was banned or is not on the whitelist.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><div class="text"><p>You need Node.js 22 or newer and permission of the server owner. Many public servers do not allow bots.</p></div><ol class="steps"><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/MinecraftBot.git
+cd MinecraftBot
+npm install</code></pre>
+</div></li><li><div><p>Create a file <code>.env</code> with the address of your server and your own player name:</p>
+<pre tabindex="0"><code>MC_HOST=play.example.com
+MC_USERNAME=HelperBot
+MC_OWNERS=YourName</code></pre>
+</div></li><li><div>Start it with <code>npm start</code> and open the dashboard at <a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a>.</div></li></ol><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Send</th><th scope="col" role="columnheader">What happens</th></tr></thead><tbody><tr role="row"><td role="cell"><code>!follow</code><br><code>!unfollow</code></td><td role="cell">follow and protect you, or another player if you add a name; stop following</td></tr><tr role="row"><td role="cell"><code>!come</code><br><code>!home</code><br><code>!sethome</code></td><td role="cell">come to you, walk home, remember this place as home</td></tr><tr role="row"><td role="cell"><code>!stop</code><br><code>!go</code></td><td role="cell">pause and carry on</td></tr><tr role="row"><td role="cell"><code>!shelter</code><br><code>!craft</code></td><td role="cell">build a small shelter, craft something useful</td></tr><tr role="row"><td role="cell"><code>!inv</code><br><code>!pos</code><br><code>!help</code></td><td role="cell">say what it carries, where it is, what it can do</td></tr><tr role="row"><td role="cell"><code>!mine</code><br><code>!farm</code><br><code>!fish</code><br><code>!fight</code><br><code>!roam</code><br><code>!tunnel</code><br><code>!sleep</code></td><td role="cell">switch this job on or off</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>MC_HOST</code></td><td role="cell">required</td><td role="cell">Address of the server.</td></tr><tr role="row"><td role="cell"><code>MC_PORT</code><br><code>MC_VERSION</code></td><td role="cell">25565, automatic</td><td role="cell">Port and game version.</td></tr><tr role="row"><td role="cell"><code>MC_USERNAME</code><br><code>MC_AUTH</code></td><td role="cell">HelperBot, offline</td><td role="cell"><code>microsoft</code> signs in with a real account.</td></tr><tr role="row"><td role="cell"><code>MC_LOGIN_PASSWORD</code></td><td role="cell"></td><td role="cell">For servers that ask for <code>/login</code>.</td></tr><tr role="row"><td role="cell"><code>MC_OWNERS</code></td><td role="cell"></td><td role="cell">Players whose commands it follows, separated by commas.</td></tr><tr role="row"><td role="cell"><code>DASHBOARD_HOST</code><br><code>DASHBOARD_PORT</code></td><td role="cell">127.0.0.1, 3000</td><td role="cell">Where the dashboard listens.</td></tr><tr role="row"><td role="cell"><code>DASHBOARD_PASSWORD</code></td><td role="cell"></td><td role="cell">Required when other devices may open the dashboard.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Eating, sleeping, fishing, tunnelling, crafting, armour and the shelter were not tried on a server since the rewrite.</li><li>The password for <code>/login</code> is as safe as the file <code>.env</code>. Git ignores that file.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>34 tests. Ten of them let the bot play on a small Minecraft server on the same computer: it joins, walks, mines, plants, fights and follows orders.</p></div><pre tabindex="0"><code>npm test</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../BhashaNow/"><span>Next project</span><b>BhashaNow</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+
+</body>
+</html>

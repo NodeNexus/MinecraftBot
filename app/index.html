@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MinecraftBot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%236b4b34' d='M0 0h8v8H0z'/%3E%3Cpath fill='%235f9f35' d='M0 0h8v3H7v1H6V3H4v1H3V3H1v1H0z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+15&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="ground">
+    <div class="wrap">
+      <h1 id="username">MinecraftBot</h1>
+      <p><span class="lamp" id="lamp"></span><span id="status">Connecting to the dashboard</span> <span id="server"></span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel now" aria-labelledby="job">
+      <div>
+        <h2 id="job">…</h2>
+        <p id="where"></p>
+      </div>
+      <div class="bars">
+        <div class="bar" id="health" role="img" aria-label="Health"></div>
+        <div class="bar" id="food" role="img" aria-label="Food"></div>
+        <p>Level <b id="level">0</b></p>
+      </div>
+      <div class="orders">
+        <button class="stone" id="pause">Pause</button>
+        <button class="stone" data-order="home">Go home</button>
+        <button class="stone" data-order="craft">Craft something</button>
+        <button class="stone" data-order="shelter">Build a shelter</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Jobs it may do</h2>
+      <div class="tasks" id="tasks"></div>
+      <form class="line" id="follow">
+        <label for="player">Follow and protect a player</label>
+        <input id="player" maxlength="16" placeholder="Player name" autocomplete="off">
+        <button class="stone" type="submit" id="follow-button">Follow</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">Inventory</h2>
+      <div class="slots" id="slots"></div>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <section class="panel" aria-labelledby="chat-title">
+      <h2 id="chat-title">Chat</h2>
+      <ol class="feed" id="chat"></ol>
+      <form class="line" id="say">
+        <label for="message">Say something as the bot</label>
+        <input id="message" maxlength="256" autocomplete="off">
+        <button class="stone" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="log-title">
+      <h2 id="log-title">What happened</h2>
+      <ol class="feed" id="log"></ol>
+    </section>
+  </main>
+  <p class="toast" id="toast" role="status"></p>
+  <script src="bot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
